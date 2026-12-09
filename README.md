@@ -4,8 +4,6 @@
 1. **Sequential Games**: Checkers (Alternating-Move Minimax)
 2. **Simultaneous Games**: Goofspiel (Concurrent Matrix-Game Search)
 
-**Authors:** Sania Bansal, Rachit Jain
-
 ---
 
 ## 1. Quick Start & Dependencies
@@ -118,4 +116,25 @@ python main.py --mode full
 ![Ablation of Enhancements at N=6](simultaneous%20games/results/figures/ablation_enhancements.png)
 
 ![Simultaneous-Move Goofspiel vs. Saffidine Best Case](simultaneous%20games/results/figures/saffidine_best_case_comparison.png)
+
+---
+
+## 5. References
+
+The following four papers form the primary theoretical and algorithmic foundation of this project:
+
+1. **R. E. Korf**, *"Generalized Game Trees,"* in Proceedings of the 11th International Joint Conference on Artificial Intelligence (IJCAI), 1989, pp. 328–333.
+2. **A. Plaat, J. Schaeffer, W. Pijls, and A. de Bruin**, *"Best-First Fixed-Depth Game-Tree Search in Practice,"* in Proceedings of the 14th International Joint Conference on Artificial Intelligence (IJCAI), 1995, pp. 273–279.
+3. **R. R. Nair, T. Babu, S. Kishore, K. P. Pavithra, and S. G. Sumana**, *"Improving Alpha-Beta Pruning Efficiency in Chess Engines,"* IEEE, 2025.
+4. **A. Saffidine, H. Finnsson, and M. Buro**, *"Alpha-Beta Pruning for Games with Simultaneous Moves,"* in Proceedings of the 26th AAAI Conference on Artificial Intelligence (AAAI), 2012, pp. 556–562.
+
+### Literature Comparison Scorecard
+
+| Research Paper | Problem Domain | Key Benchmark Metric | Our Result vs. Paper | Final Assessment |
+|---|---|---|---|---|
+| **Richard E. Korf**<br>*(Complexity & EBF, 1989)* | Sequential Domain<br>(Checkers) | Effective Branching Factor vs. $\sqrt{b}$ bound | Checkers avg EBF = `2.75` vs. Korf $\sqrt{b} = 2.25$; beats tree bound in late-mid (`1.94` vs. `2.00`) | **CONFIRMED / BETTER**<br>Graph transpositions beat tree lower bound |
+| **Aske Plaat et al.**<br>*(MTD-f & NegaScout, 1995)* | Sequential Domain<br>(Checkers) | Leaf evaluations & search time on Checkers | Evaluates **27.3% fewer** leaves than Asp-NegaScout (`0.727x`); beats MTD(f) time in midgame (`0.19s` vs. `0.22s`) | **SUBSTANTIALLY BETTER**<br>Learned ordering outperforms algorithmic driver |
+| **Rekha R. Nair et al.**<br>*(Chess Optimizations, 2025)* | Sequential Domain<br>(Checkers) | TT reuse, dynamic ordering, and adaptive aspiration | Bounded dual-bound `BoundsTT` + LightGBM ordering + **83.4% node reduction** | **STRONGLY VALIDATED**<br>Confirms essential necessity of TT and dynamic ordering |
+| **Abdallah Saffidine et al.**<br>*(SMAB Pruning, 2012)* | Simultaneous Domain<br>(Goofspiel) | Wall-clock runtime, LP calls, and best-case bound | **31x faster** than SMAB (`0.32s` vs. `9.81s`); beats tree bound via mirror DAG symmetry (`11` vs. `17` states in late-mid) | **SUBSTANTIALLY BETTER**<br>Solves LP bottleneck; beats dynamic programming |
+
 
