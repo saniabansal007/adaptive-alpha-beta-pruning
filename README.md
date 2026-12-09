@@ -100,14 +100,22 @@ python main.py --mode full
 
 ## 4. Key Results
 
-1. **Sequential Checkers**:
-   * **Node Reduction**: Evaluates **83.4% fewer nodes** on average vs. Standard Alpha-Beta (up to 94.4% in Late-midgame).
-   * **Effective Branching Factor (EBF)**: Drops from 3.52 (Standard AB) to **2.75**, approaching Korf's theoretical limit ($\sqrt{b} = 2.25$) and beating Plaat's MTD(f) (2.93) and Asp-NegaScout (2.90).
-   * **Leaf Evaluations**: Evaluates **27.3% fewer leaf nodes** than Plaat's baseline.
-   * **Search Time**: Depth-gating (`depth >= 4`) and null-window scouting reduce search time below Plaat's MTD(f) in the Midgame (0.19s vs 0.22s).
+### A. Sequential Checkers (Depth 8)
+* **Node Reduction**: Evaluates **83.4% fewer nodes** on average vs. Standard Alpha-Beta (up to 94.4% in Late-midgame).
+* **Effective Branching Factor (EBF)**: Drops from 3.52 (Standard AB) to **2.75**, approaching Korf's theoretical limit ($\sqrt{b} = 2.25$) and beating Plaat's MTD(f) (2.93) and Asp-NegaScout (2.90).
+* **Leaf Evaluations**: Evaluates **27.3% fewer leaf nodes** than Plaat's baseline.
+* **Search Time**: Depth-gating (`depth >= 4`) and null-window scouting reduce search time below Plaat's MTD(f) in the Midgame (0.19s vs 0.22s).
 
-2. **Simultaneous Goofspiel**:
-   * **Speedup**: **20x–35x faster** than pure SMAB at $N=6$.
-   * **State Space**: Reduces visited states by **46%** and evaluated matrix entries by **35%**.
-   * **Practical Viability**: For the first time, simultaneous alpha-beta pruning outperforms exhaustive dynamic programming (0.32s vs 1.02s at $N=6$).
+![Sequential Checkers Alpha-Beta Comparison](checkers_ab_comparison.png)
+
+### B. Simultaneous Goofspiel ($N = 3..6$)
+* **Speedup**: **31x–35x faster** than plain/combined SMAB at $N=6$ (`0.32s` vs `9.81s–11.09s`).
+* **State Space**: Reduces visited states by **46%** (`650` vs `1,207`) and evaluated matrix entries by **35%** (`605` vs `935`) relative to Combined SMAB.
+* **Practical Viability**: Beats cached exhaustive backward induction (`0.32s` vs `1.02s` at $N=6$), while SmartTT symmetry reuse lowers average EBF from `6.97` (SMAB) to `3.37` right on Saffidine's theoretical bound.
+
+![Existing SMAB-Family vs. Enhanced Search (N=3..6)](simultaneous%20games/results/figures/enhanced_vs_existing.png)
+
+![Ablation of Enhancements at N=6](simultaneous%20games/results/figures/ablation_enhancements.png)
+
+![Simultaneous-Move Goofspiel vs. Saffidine Best Case](simultaneous%20games/results/figures/saffidine_best_case_comparison.png)
 
